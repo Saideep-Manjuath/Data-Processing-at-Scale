@@ -1,0 +1,5 @@
+create table query1 as select count(*) as "count as comments" from comments where author='xymemez';
+create table query2 as  select subreddit_type as "subreddit type", count(*) as "subreddit count" from subreddits group by subreddit_type;
+create table query3 as select subreddit as "name", count(*) as "comments count", round(avg(score),2) as "average score" from comments group by subreddit order by count(*) desc limit 10;
+create table query4 as select name as "name", link_karma as "link karma", comment_karma as "comment karma", case when link_karma>=comment_karma then 1 else 0 end as label from authors where (comment_karma+link_karma)/2 >1000000 order by (comment_karma+link_karma)/2 desc,name asc;
+create table query5 as select subreddits.subreddit_type as "sr type",count(comments.id)  as "comments num" from comments inner join subreddits on comments.subreddit_id=subreddits.name where comments.author='[deleted_user]'group by subreddits.subreddit_type;
